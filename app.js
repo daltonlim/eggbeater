@@ -49,8 +49,46 @@ const animator = new EggbeaterAnimator({
     teleLeft.textContent = t.leftPhase;
     teleLift.textContent = `${t.liftPct}%`;
     teleStab.textContent = t.stability;
+  },
+  onCameraChange({ autoOrbit, preset }) {
+    camAutoOrbitBtn.classList.toggle('active', Boolean(autoOrbit));
+    camPresetButtons.forEach((b) =>
+      b.classList.toggle('active', preset !== null && b.dataset.camPreset === preset)
+    );
   }
 });
+
+const viewButtons = document.querySelectorAll('[data-sim-view]');
+const cameraBar = document.getElementById('cameraBar');
+const primaryViewTitle = document.getElementById('primaryViewTitle');
+const camPresetButtons = document.querySelectorAll('[data-cam-preset]');
+const camAutoOrbitBtn = document.getElementById('camAutoOrbit');
+const camZoomInBtn = document.getElementById('camZoomIn');
+const camZoomOutBtn = document.getElementById('camZoomOut');
+
+viewButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const view = btn.dataset.simView;
+    animator.setViewMode(view);
+    viewButtons.forEach((b) => b.classList.toggle('active', b.dataset.simView === view));
+    cameraBar.classList.toggle('hidden', view !== '3d');
+    primaryViewTitle.textContent =
+      view === '3d'
+        ? 'INTERACTIVE 3D MODEL (DRAG TO ROTATE)'
+        : 'FRONT UNDERWATER VIEW (2D SCHEMATIC)';
+  });
+});
+
+camPresetButtons.forEach((btn) => {
+  btn.addEventListener('click', () => animator.setCameraPreset(btn.dataset.camPreset));
+});
+
+camAutoOrbitBtn.addEventListener('click', () => {
+  animator.setAutoOrbit(!animator.autoOrbit);
+});
+
+camZoomInBtn.addEventListener('click', () => animator.zoom(-55));
+camZoomOutBtn.addEventListener('click', () => animator.zoom(55));
 
 playPauseBtn.addEventListener('click', () => {
   const next = !animator.playing;

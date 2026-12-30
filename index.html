@@ -89,6 +89,10 @@
 
         <div class="lab-shell">
           <div class="lab-toolbar">
+            <div class="pill-group" role="group" aria-label="Render View Mode">
+              <button type="button" class="pill-btn active" data-sim-view="3d">3D Model (Rotate)</button>
+              <button type="button" class="pill-btn" data-sim-view="2d">2D Schematic</button>
+            </div>
             <div class="pill-group" role="group" aria-label="Kick Mode">
               <button type="button" class="pill-btn active" data-sim-mode="eggbeater">Eggbeater (180°)</button>
               <button type="button" class="pill-btn" data-sim-mode="breaststroke">Vertical Breaststroke (0°)</button>
@@ -103,10 +107,26 @@
             </div>
           </div>
 
+          <div class="camera-bar" id="cameraBar">
+            <div class="pill-group" role="group" aria-label="3D Camera Presets">
+              <span class="cam-label">3D CAMERA:</span>
+              <button type="button" class="cam-btn active" data-cam-preset="threeQuarter">3/4 View</button>
+              <button type="button" class="cam-btn" data-cam-preset="front">Front</button>
+              <button type="button" class="cam-btn" data-cam-preset="side">Side</button>
+              <button type="button" class="cam-btn" data-cam-preset="top">Top-Down</button>
+              <button type="button" class="cam-btn" data-cam-preset="underwater">Underwater Low</button>
+            </div>
+            <div class="pill-group" role="group" aria-label="3D Orbit Tools">
+              <button type="button" class="cam-btn" id="camAutoOrbit">↻ Auto-Orbit</button>
+              <button type="button" class="cam-btn" id="camZoomIn" title="Zoom in">Zoom +</button>
+              <button type="button" class="cam-btn" id="camZoomOut" title="Zoom out">Zoom −</button>
+            </div>
+          </div>
+
           <div class="lab-canvases">
             <div class="canvas-pane">
               <div class="pane-head">
-                <span>FRONT UNDERWATER VIEW (FACING SWIMMER)</span>
+                <span id="primaryViewTitle">INTERACTIVE 3D MODEL (DRAG TO ROTATE)</span>
                 <div class="legend-row">
                   <span class="legend-dot legend-right">Right Leg (CCW)</span>
                   <span class="legend-dot legend-left">Left Leg (CW)</span>
