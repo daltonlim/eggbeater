@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eggbeater Kick Mastery — Interactive Biomechanics, Key Frames &amp; Tutorial</title>
+  <meta name="description" content="In-depth interactive guide to learning the eggbeater kick for treading water and water polo: 60fps dual-view biomechanical animation, frame-by-frame HD underwater study, 20 annotated key frames, and a 6-stage progressive tutorial.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" alt="Eggbeater Mastery logo">
+        <span>Eggbeater Mastery</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#animator">Animator Lab</a>
+        <a href="#footage">Underwater Study</a>
+        <a href="#progression">6-Stage Guide</a>
+        <a href="#keyframes">Key Frames (20)</a>
+        <a href="#mistakes">Mistakes</a>
+        <a href="#practice">Plan &amp; Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Aquatic Biomechanics · Step-by-Step Guide</span>
+          <h1>Master the Eggbeater Kick for Effortless Treading Water</h1>
+          <p class="hero-lead">
+            The eggbeater is an alternating breaststroke kick that produces <strong>continuous upward lift</strong> with zero head bobbing.
+            Explore our 60fps dual-view biomechanical simulator, scrub real HD underwater footage frame by frame, and follow a proven 6-stage progression from dryland chair drills to deep-water mastery.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#animator">Launch Interactive Animator ↓</a>
+            <a class="btn btn-ghost" href="#progression">Start 6-Stage Tutorial</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong>180°</strong>
+              <span>Out-of-phase leg offset</span>
+            </div>
+            <div class="stat-pill">
+              <strong>20 Frames</strong>
+              <span>Extracted from 2 lessons</span>
+            </div>
+            <div class="stat-pill">
+              <strong>6 Stages</strong>
+              <span>Chair to deep end</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-preview">
+          <div class="hero-preview-media">
+            <img src="assets/eggbeater-front-loop.gif" alt="Real underwater HD loop of the eggbeater kick and forearm sculling">
+            <span class="live-chip"><span class="live-dot"></span> REAL UNDERWATER LOOP</span>
+          </div>
+          <div class="hero-preview-meta">
+            <div>
+              <strong>Continuous Lift · Calm Torso</strong><br>
+              Right CCW · Left CW · Back → Outside → Front → Inside
+            </div>
+            <a class="btn btn-ghost" style="padding:7px 12px;font-size:0.8rem" href="#footage">Scrub Frames →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE BIOMECHANICAL ANIMATOR -->
+    <section class="section" id="animator">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">01 · Interactive Biomechanics Lab</div>
+          <h2>Watch How Alternating Circles Create Continuous Lift</h2>
+          <p>
+            Compare the <strong>Eggbeater (180° alternating)</strong> against a synchronized <strong>Vertical Breaststroke</strong>, isolate a single leg, or trigger common mistakes like <em>Low Knees</em> and <em>Pointed Feet</em> to see the exact drop on the real-time lift waveform.
+          </p>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-toolbar">
+            <div class="pill-group" role="group" aria-label="Kick Mode">
+              <button type="button" class="pill-btn active" data-sim-mode="eggbeater">Eggbeater (180°)</button>
+              <button type="button" class="pill-btn" data-sim-mode="breaststroke">Vertical Breaststroke (0°)</button>
+              <button type="button" class="pill-btn" data-sim-mode="right-only">Right Leg Only</button>
+              <button type="button" class="pill-btn" data-sim-mode="left-only">Left Leg Only</button>
+            </div>
+            <div class="pill-group" role="group" aria-label="Form Comparison">
+              <button type="button" class="pill-btn active" data-sim-form="ideal">Ideal Form</button>
+              <button type="button" class="pill-btn" data-sim-form="low-knees">Mistake: Low Knees</button>
+              <button type="button" class="pill-btn" data-sim-form="pointed-feet">Mistake: Pointed Feet</button>
+              <button type="button" class="pill-btn" data-sim-form="feet-together">Mistake: Feet Together</button>
+            </div>
+          </div>
+
+          <div class="lab-canvases">
+            <div class="canvas-pane">
+              <div class="pane-head">
+                <span>FRONT UNDERWATER VIEW (FACING SWIMMER)</span>
+                <div class="legend-row">
+                  <span class="legend-dot legend-right">Right Leg (CCW)</span>
+                  <span class="legend-dot legend-left">Left Leg (CW)</span>
+                </div>
+              </div>
+              <canvas id="frontCanvas" width="600" height="420"></canvas>
+            </div>
+
+            <div class="canvas-pane">
+              <div class="pane-head">
+                <span>ORBITAL PATH + HYDRODYNAMIC LIFT</span>
+                <span>BACK → OUT → FRONT → IN</span>
+              </div>
+              <canvas id="topCanvas" width="440" height="420"></canvas>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <div class="transport-btns">
+              <button type="button" class="icon-btn primary" id="simPlayPause">⏸ Pause</button>
+              <button type="button" class="icon-btn" id="simStepBack" title="Step back 15 degrees">−15°</button>
+              <button type="button" class="icon-btn" id="simStepFwd" title="Step forward 15 degrees">+15°</button>
+            </div>
+
+            <div class="sliders-wrap">
+              <div class="slider-field">
+                <label for="simPhase">
+                  <span>PHASE SCRUBBER (RIGHT LEG)</span>
+                  <span id="simPhaseVal">0°</span>
+                </label>
+                <input id="simPhase" type="range" min="0" max="359" value="0">
+              </div>
+              <div class="slider-field">
+                <label for="simSpeed">
+                  <span>TEMPO SPEED</span>
+                  <span id="simSpeedVal">0.75×</span>
+                </label>
+                <input id="simSpeed" type="range" min="0.2" max="1.5" step="0.05" value="0.75">
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="pill-btn active" id="simScullToggle">Sculling: ON</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="tele-card">
+              <small>Right Foot (Cyan · CCW)</small>
+              <strong id="teleRight">BACK (Reload)</strong>
+            </div>
+            <div class="tele-card">
+              <small>Left Foot (Coral · CW)</small>
+              <strong id="teleLeft">FRONT (Sweep)</strong>
+            </div>
+            <div class="tele-card">
+              <small>Combined Upward Lift</small>
+              <strong id="teleLift">92%</strong>
+            </div>
+            <div class="tele-card">
+              <small>Waterline Stability</small>
+              <strong id="teleStab">High · Steady Waterline</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: REAL UNDERWATER FOOTAGE MOTION STUDY & ANIMATED GIFS -->
+    <section class="section section-alt" id="footage">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">02 · Real Underwater Footage Breakdown</div>
+          <h2>Frame-by-Frame HD Underwater Motion Study</h2>
+          <p>
+            Scrub through 48 real underwater frames extracted from our reference footage—switch between <strong>Front Full-Body View</strong> (alternating kicks + forearm sculling) and <strong>Side Profile View</strong> (thighs nearly parallel to the water surface).
+          </p>
+        </div>
+
+        <div class="motion-grid">
+          <div class="motion-player">
+            <div class="motion-stage">
+              <img id="motionFrameImg" src="assets/frames-front/frame_01.jpg" alt="Real underwater eggbeater motion study frame">
+              <div class="frame-hud">
+                <span class="frame-badge" id="motionFrameBadge">FRONT HD · FRAME 01 / 24</span>
+                <span id="motionFrameNote">Loading coaching cue…</span>
+              </div>
+            </div>
+
+            <div class="motion-bar">
+              <div class="motion-controls-row">
+                <div class="pill-group">
+                  <button type="button" class="filter-btn active" data-motion-view="front">Front Underwater View</button>
+                  <button type="button" class="filter-btn" data-motion-view="side">Side Profile View</button>
+                </div>
+
+                <div class="pill-group">
+                  <button type="button" class="filter-btn" id="motionPrevBtn">◀ Prev</button>
+                  <button type="button" class="filter-btn active" id="motionPlayBtn">⏸ Pause Footage</button>
+                  <button type="button" class="filter-btn" id="motionNextBtn">Next ▶</button>
+                </div>
+
+                <div class="pill-group" aria-label="Playback FPS">
+                  <button type="button" class="filter-btn" data-motion-fps="2">0.4×</button>
+                  <button type="button" class="filter-btn active" data-motion-fps="5">1.0×</button>
+                  <button type="button" class="filter-btn" data-motion-fps="9">1.8×</button>
+                </div>
+              </div>
+
+              <input id="motionSlider" type="range" min="1" max="24" value="1" style="width:100%;accent-color:var(--cyan);cursor:pointer" aria-label="Scrub underwater frame">
+
+              <div class="filmstrip" id="motionFilmstrip" aria-label="Clickable 24-frame filmstrip"></div>
+            </div>
+          </div>
+
+          <aside class="gif-stack">
+            <div class="gif-card">
+              <img src="assets/eggbeater-front-loop.gif" alt="Animated GIF of front underwater eggbeater cycle">
+              <div class="gif-card-body">
+                <div>
+                  <h4>Front Underwater Loop</h4>
+                  <p>Alternating leg sweep + forearm scull</p>
+                </div>
+                <a class="btn btn-outline" style="padding:6px 11px;font-size:0.78rem" href="assets/eggbeater-front-loop.gif" download>GIF ↓</a>
+              </div>
+            </div>
+
+            <div class="gif-card">
+              <img src="assets/eggbeater-side-loop.gif" alt="Animated GIF of side underwater eggbeater cycle">
+              <div class="gif-card-body">
+                <div>
+                  <h4>Side Profile Loop</h4>
+                  <p>High seated knees, thighs near parallel</p>
+                </div>
+                <a class="btn btn-outline" style="padding:6px 11px;font-size:0.78rem" href="assets/eggbeater-side-loop.gif" download>GIF ↓</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 6-STAGE PROGRESSIVE TUTORIAL -->
+    <section class="section" id="progression">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">03 · Step-by-Step Curriculum</div>
+          <h2>The 6-Stage Eggbeater Learning Progression</h2>
+          <p>
+            Synthesized directly from <strong>Shaquatics Water Polo</strong> (David Farkas) and <strong>iSport Swimming</strong>.
+            Don’t jump straight into the deep end—master each stage slowly and check off your progress as you go.
+          </p>
+        </div>
+
+        <div class="progress-banner">
+          <div>
+            <strong>Your Mastery Progress</strong>
+            <div style="font-size:0.84rem;color:var(--text-muted)">Saved automatically in your browser</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <strong id="progressLabel" style="font-family:var(--font-mono);font-size:0.9rem">0 / 6 Stages Mastered (0%)</strong>
+        </div>
+
+        <div class="stages-list" id="stagesList"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FILTERABLE KEY FRAME LIBRARY -->
+    <section class="section section-alt" id="keyframes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">04 · Extracted Reference Library</div>
+          <h2>20 Annotated Key Frames from Both Reference Videos</h2>
+          <p>
+            Click any frame to open the high-resolution lightbox inspector (use <code>←</code> / <code>→</code> keys to step through), or jump straight to that exact second on YouTube.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter key frames">
+          <button type="button" class="filter-btn active" data-kf-filter="all">All (20)</button>
+          <button type="button" class="filter-btn" data-kf-filter="mechanics">3-Step Mechanics</button>
+          <button type="button" class="filter-btn" data-kf-filter="dryland">Dryland &amp; Pool Edge</button>
+          <button type="button" class="filter-btn" data-kf-filter="drills">Water Drills</button>
+          <button type="button" class="filter-btn" data-kf-filter="underwater">Underwater Form</button>
+          <button type="button" class="filter-btn" data-kf-filter="mistakes">Common Mistakes</button>
+          <button type="button" class="filter-btn" data-kf-filter="v1">Shaquatics Only</button>
+          <button type="button" class="filter-btn" data-kf-filter="v2">iSport Only</button>
+        </div>
+
+        <div class="kf-gallery" id="kfGallery"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COMMON MISTAKES DIAGNOSTIC MATRIX -->
+    <section class="section" id="mistakes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">05 · Troubleshooting &amp; Form Fixes</div>
+          <h2>4 Common Beginner Mistakes (and How to Fix Them)</h2>
+          <p>
+            Almost every struggling beginner hits one of these four mechanical leaks. Inspect the side-by-side key frames, then click <strong>Simulate This Mistake</strong> to see its exact hydrodynamic cost in the Animator Lab.
+          </p>
+        </div>
+
+        <div class="mistakes-grid" id="mistakesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 4-SESSION POOL PLAN + INTERACTIVE QUIZ -->
+    <section class="section section-alt" id="practice">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">06 · Pool Workout &amp; Self-Check</div>
+          <h2>4-Session Beginner Pool Plan &amp; Biomechanics Quiz</h2>
+          <p>
+            Remember David Farkas’s golden rule: <strong>technique beats speed every time</strong>. Spend 15 minutes per session moving deliberately and smoothly.
+          </p>
+        </div>
+
+        <div class="safety-note">
+          <strong>Pool Safety First:</strong> Always practice deep-water treading drills within arm’s reach of the pool wall or gutter, with a lifeguard or swim partner present, and rest before your legs fatigue.
+        </div>
+
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div class="plan-day">Session 1 · 15 min</div>
+            <h4>Pattern &amp; Ankle Feel</h4>
+            <ul>
+              <li>Chair drill: 20 Right CCW, 20 Left CW, 30 alternating.</li>
+              <li>Pool steps: 20 slow flexed vs. pointed checks.</li>
+              <li>Pool edge (calves in): 3 × 30s feeling sole pressure.</li>
+            </ul>
+          </div>
+          <div class="plan-card">
+            <div class="plan-day">Session 2 · 15 min</div>
+            <h4>Visual Back Drills</h4>
+            <ul>
+              <li>Back-float breaststroke: 4 × 15m watching legs.</li>
+              <li>Single-leg isolation: 3 × 10 Right / 10 Left.</li>
+              <li>Supine 2 + 10 drill: 4 smooth cycles.</li>
+            </ul>
+          </div>
+          <div class="plan-card">
+            <div class="plan-day">Session 3 · 18 min</div>
+            <h4>Vertical Transition</h4>
+            <ul>
+              <li>Vertical breaststroke (no full snap): 3 × 20s.</li>
+              <li>Vertical 2 + 10 drill near wall: 5 cycles.</li>
+              <li>Gutter-grip eggbeater: 4 × 30s checking knee height.</li>
+            </ul>
+          </div>
+          <div class="plan-card">
+            <div class="plan-day">Session 4+ · 20 min</div>
+            <h4>Deep-Water Endurance</h4>
+            <ul>
+              <li>Wall release + forearm scull: 4 × 45s.</li>
+              <li>Continuous slow eggbeater: build to 2 minutes.</li>
+              <li>Challenge: lift fingertips out of water for 10s intervals.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quiz-wrap">
+          <div class="quiz-head">
+            <div>
+              <h3 style="margin:0 0 4px">6-Question Eggbeater Biomechanics Self-Check</h3>
+              <p style="margin:0;color:var(--text-muted);font-size:0.9rem">Test whether you’ve locked in the cues before hopping in the pool.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="quiz-score" id="quizScore">Score: 0 / 6</span>
+              <button type="button" class="btn btn-outline" id="quizReset" style="padding:7px 13px;font-size:0.82rem">Reset Quiz</button>
+            </div>
+          </div>
+          <div id="quizContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Eggbeater Mastery</h4>
+        <p>
+          An interactive biomechanics field guide and visual progression built from extracted key frames and motion studies of two classic aquatic coaching lessons.
+        </p>
+      </div>
+      <div>
+        <h4>Reference Video 1</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=8KmcG7-RmDI" target="_blank" rel="noopener">How to Eggbeater and Tread Water for Beginners ↗</a></li>
+          <li>Channel: Shaquatics Water Polo (David Farkas)</li>
+          <li>Focus: 3-step kick, foot flexion, back drills, 2+10 progression, low-knee fix</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference Video 2</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=ebm2vLAjoEI" target="_blank" rel="noopener">How to Tread Water in Swimming: The Eggbeater ↗</a></li>
+          <li>Channel: iSportdotcom</li>
+          <li>Focus: Chair CCW/CW drill, pool-edge pressure feel, underwater front &amp; side views, forearm sculling</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Key frame inspector">
+    <div class="lightbox-dialog">
+      <div class="lightbox-media">
+        <img id="lbImg" src="" alt="">
+        <button type="button" class="lightbox-close" id="lbClose" aria-label="Close">✕</button>
+        <button type="button" class="lightbox-nav prev" id="lbPrev" aria-label="Previous key frame">‹</button>
+        <button type="button" class="lightbox-nav next" id="lbNext" aria-label="Next key frame">›</button>
+      </div>
+      <div class="lightbox-body">
+        <div>
+          <span id="lbBadge" class="badge badge-v1" style="margin-bottom:8px"></span>
+          <h3 id="lbTitle"></h3>
+          <p id="lbCaption"></p>
+        </div>
+        <a id="lbYt" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open Video ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
